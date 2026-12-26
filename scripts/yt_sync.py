@@ -10,7 +10,8 @@ def rss(url):
         e = m.group(1)
         out.append({"id": re.search(r"<yt:videoId>([^<]+)", e).group(1),
                     "title": html.unescape(re.search(r"<title>([^<]*)", e).group(1)),
-                    "published": re.search(r"<published>([^<]+)", e).group(1)[:10]})
+                    "published": re.search(r"<published>([^<]+)", e).group(1)[:10],
+                    "description": html.unescape((re.search(r"<media:description>([^<]*)", e) or [None, ""])[1] if re.search(r"<media:description>", e) else "")})
     return out
 out = {"errors": []}
 import traceback
