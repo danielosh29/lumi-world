@@ -436,6 +436,7 @@
       <p>Quick Shorts on YouTube, one corner per friend. Perfect for a two-minute break.</p>
     </div>
     <div class="corners" id="corner-grid"></div>
+    <p class="more-friends">For the night-light crowd: <a class="linkish" href="https://www.youtube.com/watch?v=aXW_eJXNuqE" target="_blank" rel="noopener">8 hours of soft night lights with Lumi, Pip, Tilly &amp; Reign →</a> No loud sounds, just quiet sparkles.</p>
   </section>
 
   <section id="episodes" aria-labelledby="h-episodes">
@@ -446,6 +447,7 @@
     </div>
     <div class="episodes" id="episode-list"></div>
     <p class="more-friends">Want them all in a row? <a class="btn btn-sun" style="margin-left:6px" href="https://www.youtube.com/playlist?list=PLdhR3yR-iSMY" target="_blank" rel="noopener">Play all episodes on YouTube →</a></p>
+    <p class="more-friends">Long car ride or rainy afternoon? <a class="linkish" href="https://www.youtube.com/watch?v=9b-xv8Hy1nM" target="_blank" rel="noopener">5 Magical Adventures: episodes 1–5 in one hour, with a blooper song at the end →</a></p>
     <div class="band">
       <video autoplay muted loop playsinline preload="metadata" poster="assets/og-image.jpg" aria-hidden="true">
         <source src="assets/subscribe-loop.mp4" type="video/mp4">
@@ -701,7 +703,7 @@
       { id: "tilly", title: "Tilly's Silly Jokes",  sub: "Groan and giggle at the same time.",    sticker: "assets/stickers/tilly-02.webp", url: "https://www.youtube.com/playlist?list=PLfNQrpOPxQKc", chip: "sun" },
       { id: "pip",   title: "Pip's Discoveries",    sub: "Guess what Pip discovered today!",      sticker: "assets/stickers/pip-10.webp",   url: "", chip: "sky" },
       { id: "bedtime", title: "Bedtime Stories", sub: "Soft night stories with Lumi & friends, for winding down.", sticker: "assets/stickers/lumi-09.webp", url: "https://www.youtube.com/playlist?list=PLKN8TQyuWoNA", chip: "lav" },
-      { id: "romi",  title: "Romi's Dino Files",    sub: "Guest star! A new dinosaur fact every week.", sticker: "assets/stickers/romi-01.webp", url: "https://www.youtube.com/shorts/NfaRmsJA26k", chip: "mint", guest: true }
+      { id: "romi",  title: "Romi's Dino Files",    sub: "Guest star! A new dinosaur fact every week.", sticker: "assets/stickers/romi-01.webp", url: "https://www.youtube.com/playlist?list=PLXKgp1G6k1OA", chip: "mint", guest: true }
     ],
     // tags: party, everyday, episode
     printables: [
@@ -729,7 +731,15 @@
       { label: "Episode 4", title: "The Lost Unicorn", sub: "Small brave steps", lesson: "Courage, friendship and small brave steps", img: "assets/ep4-unicorn.webp", url: "https://www.youtube.com/watch?v=bVLsTzncR84", premiere: "2026-10-24",
         summary: "A little unicorn is lost in Lumi's magical world and can't find the way home. Lumi, Pip, Reign, Tilly and their new unicorn friend set off on a big adventure together, crossing a wobbly bridge and facing brave new challenges. \"You don't have to fly high. Just try a little.\"" },
       { label: "Episode 5", title: "The Missing Candy!", sub: "A Halloween adventure", lesson: "Problem solving, sharing and Halloween fun", img: "assets/ep5-candy.webp", url: "https://www.youtube.com/watch?v=uJMuJ9yu3-o", premiere: "2026-10-31",
-        summary: "The Halloween candy is missing! Can Lumi, Pip, Tilly and Reign follow the clues and find it before the night ends? A sweet, not-too-spooky Halloween adventure for the whole family." }
+        summary: "The Halloween candy is missing! Can Lumi, Pip, Tilly and Reign follow the clues and find it before the night ends? A sweet, not-too-spooky Halloween adventure for the whole family." },
+      { label: "Episode 6", title: "The Lost Pearl!", sub: "An underwater adventure", lesson: "Kindness, friendship and helping others", img: "assets/ep6-pearl.webp", url: "https://www.youtube.com/watch?v=0PV3YuU6I3Y", premiere: "2026-11-15",
+        summary: "Lumi and Pip dive under the sea to help Sunny the mermaid find her lost pearl. A sprinkle of Reign's sparkle magic lets them breathe underwater, where they meet a shark who seems grumpy but is really just lonely, and a dolphin who loves to giggle." },
+      { label: "Episode 7", title: "The Laugh Quest!", sub: "A Thanksgiving story", lesson: "Gratitude, helping a sad friend and family time", img: "assets/ep7-laugh.webp", url: "https://www.youtube.com/watch?v=LbHquHAkde4", premiere: "2026-11-21",
+        summary: "Oh no, Tilly lost her giggle! Lumi, Tilly and Reign visit Grandma Bettu, a fairy with a magical potion treehouse, to bring it back. A tree, a river and a little squirrel each give Tilly a special gift, and she learns that saying \"thank you\" can fill your heart with joy." },
+      { label: "Episode 8", title: "The Snowman's Missing Nose!", sub: "A snowy winter story", lesson: "Teamwork and never giving up on a friend", img: "assets/ep8-snowman.webp", url: "https://www.youtube.com/watch?v=i9TQMYRtioI", premiere: "2026-12-06",
+        summary: "The snowman lost his carrot nose, and Lumi and Pip set off on a snowy adventure to find it. A cozy winter story full of snowflakes, giggles and teamwork: when a friend needs help, we never give up." },
+      { label: "Episode 9", title: "The Christmas Tree That Sneezed!", sub: "A giggly holiday adventure", lesson: "Curiosity, caring and holiday cheer", img: "assets/ep9-tree.webp", url: "https://www.youtube.com/watch?v=1s7k23FVISk", premiere: "2026-12-14",
+        summary: "Achoo! The Christmas tree just sneezed, and Lumi and her friends set off on a giggly holiday adventure to find out why." }
     ]
   };
   // ------------------------------------------------------------------------------
@@ -888,7 +898,7 @@
   const newestEp = SITE.episodes.filter(e => e.premiere && !(parseDay(e.premiere) > today)).map(e => e.premiere).sort().pop();
   const isFresh = d => !!d && d === newestEp && (today - parseDay(d)) / 864e5 <= 14;
   const fmtDate = d => parseDay(d).toLocaleDateString("en-US", { month: "short", day: "numeric" });
-  document.getElementById("episode-list").innerHTML = SITE.episodes.map(e => `
+  document.getElementById("episode-list").innerHTML = [...SITE.episodes].reverse().map(e => `
     <a class="ep" href="${esc(e.url)}" target="_blank" rel="noopener">
       <img src="${esc(e.img)}" alt="${esc(e.title)} thumbnail" loading="lazy">
       <div class="ep-body">
