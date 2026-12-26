@@ -8,7 +8,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python scripts/yt_sync.py
+      - run: python scripts/yt_sync.py || true
       - run: |
           git config user.name "lumi-bot"; git config user.email "actions@users.noreply.github.com"
           git add .yt; git commit -m "YouTube sync snapshot" && git push

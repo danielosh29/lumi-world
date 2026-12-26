@@ -12,12 +12,16 @@ def rss(url):
                     "title": html.unescape(re.search(r"<title>([^<]*)", e).group(1)),
                     "published": re.search(r"<published>([^<]+)", e).group(1)[:10]})
     return out
-out = {}
-page = get("https://www.youtube.com/@lumiandthemagicalworld/videos")
-cid = re.search(r'"channelId":"(UC[^"]+)"', page).group(1); out["channelId"] = cid
-out["recent"] = rss(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}")
-# uploads with type hints from the videos tab (lengthText / shorts are on a separate tab)
-pl = get("https://www.youtube.com/@lumiandthemagicalworld/playlists")
+out = {"errors": []}
+import traceback
+def step(name, fn):
+    try: return fn()
+    except Exception: out["errors"].append(name + ": " + traceback.format_exc()[-600:]); return None
+page = step("videos page", lambda: get("https://www.youtube.com/@lumiandthemagicalworld/videos")) or ""
+m = re.search(r'"channelId":"(UC[^"]+)"', page) or re.search(r'channel_id=(UC[\w-]+)', page) or re.search(r'"externalId":"(UC[^"]+)"', page)
+cid = m.group(1) if m else None; out["channelId"] = cid; out["page_len"] = len(page)
+if cid: out["recent"] = step("channel rss", lambda: rss(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"))
+pl = step("playlists page", lambda: get("https://www.youtube.com/@lumiandthemagicalworld/playlists")) or ""
 seen = {}
 for m in re.finditer(r'"playlistId":"(PL[^"]+)"', pl): seen.setdefault(m.group(1), None)
 # titles: look for each id followed by a title nearby
@@ -32,5 +36,5 @@ for pid, title in seen.items():
         out["playlists"][pid] = {"title": title, "videos": rss(f"https://www.youtube.com/feeds/videos.xml?playlist_id={pid}")}
     except Exception as e:
         out["playlists"][pid] = {"title": title, "error": str(e)}
-json.dump(out, open(".yt/sync.json", "w"), indent=1, ensure_ascii=False)
+import os; os.makedirs(".yt", exist_ok=True); json.dump(out, open(".yt/sync.json", "w"), indent=1, ensure_ascii=False)
 print(json.dumps(out, indent=1, ensure_ascii=False)[:3000])
